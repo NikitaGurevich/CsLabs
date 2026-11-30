@@ -160,7 +160,7 @@ public class Program
                     string y = Console.ReadLine();
                     int new_x = int.Parse(x);
                     int new_y = int.Parse(y);
-                    if (new_x >= current_map.Width && new_y >= current_map.Height)
+                    if (new_x >= current_map.Width || new_y >= current_map.Height)
                     {
                         Console.Write("Ошибка: выход за пределы карты. Нажмите на любую кнопку для выхода в меню и попробуйте еще раз ");
                         Console.ReadKey();
@@ -188,7 +188,7 @@ public class Program
                     string y3 = Console.ReadLine();
                     int new_x3 = int.Parse(x3);
                     int new_y3 = int.Parse(y3);
-                    if (new_x3 >= current_map.Width && new_y3 >= current_map.Height)
+                    if (new_x3 >= current_map.Width || new_y3 >= current_map.Height)
                     {
                         Console.Write("Ошибка: выход за пределы карты. Нажмите на любую кнопку для выхода в меню и попробуйте еще раз ");
                         Console.ReadKey();
