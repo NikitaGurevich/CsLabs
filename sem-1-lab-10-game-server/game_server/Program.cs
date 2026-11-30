@@ -141,6 +141,13 @@ public class Program
                    Console.WriteLine("Заполните данные нового игрока:");
                    Console.Write("Login: ");
                    string login = Console.ReadLine();
+                    if (players_dict.ContainsKey(login))
+                    {
+                        Console.WriteLine("Ошибка: игрок с таким логином уже существует!");
+                        Console.Write("Нажмите на любую кнопку для выхода в меню: ");
+                        Console.ReadKey();
+                        break;
+                    }
                    Console.Write("Level: ");
                    string level = Console.ReadLine();
                    try
