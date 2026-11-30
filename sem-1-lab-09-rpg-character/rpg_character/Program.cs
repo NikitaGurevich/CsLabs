@@ -6,15 +6,15 @@ public class Program
 {
     public class Player
     {
-        public string Name { get; set; }
-        public string Class { get; set; }
-        public int maxHealth { get; set; }
-        public int Health { get; set; }
-        public int Level { get; set; }
-        public int Experience { get; set; }
-        public int Gold { get; set; }
-        public int Strength { get; set; }
-        public int Defence { get; set; }
+        public string Name { get;}
+        public string Class { get; private set; }
+        public int maxHealth { get;}
+        public int Health { get; private set; }
+        public int Level { get; private set; }
+        public int Experience { get; private set; }
+        public int Gold { get; private set; }
+        public int Strength { get; private set; }
+        public int Defence { get; private set; }
 
         public Player(string name, int max_health)
         {
