@@ -71,6 +71,7 @@ public class Program
 
         public static void MergeStacks(List<ItemStack> list, ItemStack a, ItemStack b)
         {
+            if (a == b) throw new ArgumentException("Ошибка: нельзя объединить стопку с самой собой!");
             if (a.Item != b.Item) throw new ArgumentException("Ошибка: нельзя объединить стопки разных предметов!");
             list.Add(a + b);
             list.Remove(a);
@@ -79,8 +80,8 @@ public class Program
 
         public static void SplitStack(List<ItemStack> list, ItemStack a, int parts)
         {
-            list.Remove(a);
             if (parts <= 0) throw new ArgumentException("Ошибка: число частей должно быть положительным числом!");
+            list.Remove(a);
             if (a.Count % parts == 0)
             {
                 for (int i = 1; i <= parts; i++)
@@ -121,7 +122,6 @@ public class Program
     public static void Main()
     {
         List<ItemStack> inventory = ItemStack.LoadFromFile("stacks.txt");
-
         while (true)
         {
             Console.Clear();
@@ -224,7 +224,7 @@ public class Program
                         break;
                     }
                     int num3 = int.Parse(temp_num3);
-                    if (num3 > (inventory.Count) || num3 == 0)
+                    if (num3 > (inventory.Count) || num3 <= 0)
                     {
                         Console.WriteLine("Ошибка: взят несуществующий номер стопки!");
                         Console.Write("Нажмите любую кнопку для выхода в меню: ");
